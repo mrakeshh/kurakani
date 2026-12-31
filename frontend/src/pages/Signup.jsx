@@ -9,9 +9,11 @@ function Signup() {
   let [userName, setUserName] = useState("");
   let [email, setEmail] = useState("");
   let [password, setPassword] = useState("");
+  let [loading, setLoading] = useState(false);
 
   const handleSignup = async (e) => {
     e.preventDefault();
+    setLoading(true)
     try {
       let result = await axios.post(
         `${serverUrl}/api/auth/signup`,
@@ -22,9 +24,15 @@ function Signup() {
         },
         { withCredentials: true },
     );
-      console.log(error);
+    setUserName("")
+    setEmail("")
+    setPassword("")
+    console.log(result);
+    setLoading(false)
+    
     } catch (error) {
       console.log("Error while signing up :: ", error);
+      setLoading(false)
     }
   };
 
@@ -70,7 +78,7 @@ function Signup() {
           </div>
 
           <button className="bg-[#20c7ff] text-[20px] text-[bold] rounded-2xl w-[200px] mt-[20px] py-[10px] px-[20px] font-semibold shadow-gray-400 shadow-lg hover:shadow-inner  ">
-            sign up
+            {loading? "Loading...": "Signup"}
           </button>
           <p className="">
             Already have an account?{" "}

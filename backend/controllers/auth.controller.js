@@ -55,7 +55,7 @@ export const Login = async (req, res) => {
     res.cookie("token", token, {
       httpOnly: true,
       maxAge: 2 * 24 * 60 * 60 * 1000,
-      sameSite: "None",
+      sameSite: "lax",
       secure: false,
     });
     return res.status(201).json(user);
@@ -64,10 +64,10 @@ export const Login = async (req, res) => {
   }
 };
 export const Logout = async (req, res) => {
-    try {
-        res.clearCookie("token")
-        return res.status(200).json({message: "Logged out successfully"})
-    } catch (error) {
-        return res.status(400).json({message: "Logout error"})
-    }
-}
+  try {
+    res.clearCookie("token");
+    return res.status(200).json({ message: "Logged out successfully" });
+  } catch (error) {
+    return res.status(400).json({ message: "Logout error" });
+  }
+};

@@ -1,9 +1,36 @@
+import axios from "axios";
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { serverUrl } from "../main";
 
 function Login() {
   const navigate = useNavigate();
   const [show, setShow] = useState(false);
+  const [email, setEmail] = useState("")
+  const [password, setPassword] = useState("")
+  const [loading, setLoading] = useState(false)
+
+  const handleLogin = async (e) => {
+    e.preventDefault();
+    setLoading(true)
+    try {
+      let result = await axios.post(
+        `${serverUrl}/api/auth/login`,
+        {
+          email,
+          password,
+        },
+        { withCredentials: true },
+    );
+    setEmail("")
+    setPassword("")
+    console.log(result);
+    setLoading(false)
+    } catch (error) {
+      console.log("Error while Logging in :: ", error);
+    }
+  };
+
   return (
     <div className="w-full h-[100vh] bg-slate-200 flex items-center justify-center">
       <div className="w-full max-w-[500px] h-[600px] bg-white rounded-lg shadow-gray-400 shadow-lg flex flex-col gap-[30px] ">
@@ -12,9 +39,11 @@ function Login() {
             Login to <span className="text-white"> KuraKani</span>
           </h1>
         </div>
-        <form className="w-full flex flex-col gap-[20px] items-center ">
+        <form className="w-full flex flex-col gap-[20px] items-center " onSubmit={handleLogin}>
           <input
             type="email"
+            onChange={(e)=>setEmail(e.target.value)}
+            value={email}
             placeholder="email"
             className="w-[90%] h-[50px] outline-none border-2 border-[#20c7ff] px-[20px] py-[10px] bg-white rounded-lg  shadow-gray-200 shadow-lg text-gray-700 text-[19px]"
           />
@@ -23,6 +52,8 @@ function Login() {
             <input
               type={`${show ? "text" : "password"}`}
               placeholder="password"
+              onChange={(e)=>setPassword(e.target.value)}
+              value={password}
               className="w-full h-full outline-none px-[20px] py-[10px] bg-[white] text-gray-700 text-[19px]"
             />
             <span
@@ -32,7 +63,7 @@ function Login() {
           </div>
 
           <button className="bg-[#20c7ff] text-[20px] text-[bold] rounded-2xl w-[200px] mt-[20px] py-[10px] px-[20px] font-semibold shadow-gray-400 shadow-lg hover:shadow-inner  ">
-            Login
+            {loading? "Loading...": "Login"}
           </button>
           <p className="">
             Don't have an account?{" "}
